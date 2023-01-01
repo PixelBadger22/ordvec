@@ -1,0 +1,22 @@
+# Codecov is a dashboard + README badge for this repo. The *enforced* coverage
+# gate is the cargo-llvm-cov `--fail-under-lines 85` floor in
+# .github/workflows/coverage.yml. That workflow runs instrumented test binaries
+# through Intel SDE's Sapphire Rapids emulation, so runtime SIMD dispatch reaches
+# the AVX-512 kernels while the same lcov report is uploaded here. See issue #68.
+coverage:
+  status:
+    project:
+      default:
+        target: 85%       # mirror the enforced cargo-llvm-cov floor
+        threshold: 1%
+    patch:
+      default:
+        # Keep patch coverage advisory: the SDE-backed project floor above is
+        # the blocking gate, while per-PR patch percentages are noisy for
+        # branch-heavy SIMD and workflow-only changes.
+        informational: true
+
+# The cargo-fuzz workspace is excluded from the crate build and is not part of
+# the tested surface measured by cargo-llvm-cov.
+ignore:
+  - "fuzz"
